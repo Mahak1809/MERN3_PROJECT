@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+    <style>
+        body {
+            justify-content: center;
+            align-items: center;
+            display:flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <h6>Authentication and Authorization Process Using Registration Form</h6>
+    <form onsubmit="Submit(event)">
+
+        <input type="text" name="name" id="name" placeholder="Enter Username">
+        <br><br>
+        <input type="email" name="email" id="email" placeholder="Enter Email Id">
+        <br><br>
+        <input type="password" name="password" id="password" placeholder="Enter Password">
+        <br><br>
+        <input type="date" name="dob" id="dob" placeholder="Enter DOB">
+        <br><br>
+        <input type="submit" value="submit">
+        <a href="login.html">If Register | Please Login Here</a>
+    </form>
+    <script>
+        function Submit(event){
+
+    event.preventDefault();
+
+    alert("Form Submitted");
+
+}
+        async function Submit(event){
+            let name = document.getElementById("name").value;
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            let dob = document.getElementById("dob").value;
+            let result = await fetch("http://localhost:3000",{
+                method:"POST",
+                body: JSON.stringify({name,email,password,dob}),
+                headers:{
+                    "Content-Type": "application/json"
+                }
+            });
+            result = await result.json();
+            console.log(result);  
+        }
+    </script>
+</body>
+</html>
